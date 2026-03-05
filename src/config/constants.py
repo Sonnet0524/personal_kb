@@ -1,0 +1,24 @@
+"""
+Application constants.
+"""
+
+APP_NAME = "Knowledge Assistant"
+APP_VERSION = "1.0.0"
+
+DEFAULT_DATA_DIR = "data"
+
+NOTE_EXTENSIONS = ['.md', '.txt', '.markdown']
+DOCUMENT_EXTENSIONS = ['.pdf', '.docx', '.doc', '.txt', '.md']
+
+VECTOR_COLLECTION_NOTES = "notes"
+VECTOR_COLLECTION_DOCUMENTS = "documents"
+VECTOR_COLLECTION_EMAILS = "emails"
+VECTOR_COLLECTION_WEB_FILES = "web_files"
+
+EMAIL_SYNC_INTERVAL = 300
+WEB_SESSION_TIMEOUT = 3600
+CACHE_TTL = 1800
+
+UI_WINDOW_WIDTH = 1400
+UI_WINDOW_HEIGHT = 900
+UI_SIDEBAR_WIDTH = 280

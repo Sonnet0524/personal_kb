@@ -1,0 +1,55 @@
+name: "示例文档系统"
+base_url: "https://docs.example.com"
+
+credentials:
+  username_key: "docs_system_user"
+  password_key: "docs_system_pass"
+
+login:
+  steps:
+    - action: "goto"
+      url: "/login"
+    - action: "fill"
+      selector: "#username"
+      field: "username"
+    - action: "fill"
+      selector: "#password"
+      field: "password"
+    - action: "click"
+      selector: "button[type=submit]"
+    - action: "wait"
+      selector: ".dashboard"
+      timeout: 5000
+
+search_files:
+  steps:
+    - action: "click"
+      selector: "#menu-documents"
+    - action: "wait"
+      selector: ".doc-panel"
+    - action: "fill"
+      selector: "#search-input"
+      value: "${keyword}"
+    - action: "click"
+      selector: "#search-btn"
+    - action: "wait"
+      selector: ".file-list"
+  result:
+    type: "list"
+    container: ".file-list .file-item"
+    items:
+      title: ".file-title"
+      date: ".file-date"
+      id: "@data-id"
+
+download_file:
+  steps:
+    - action: "click"
+      selector: "[data-id='${file_id}']"
+    - action: "wait"
+      selector: ".file-detail"
+    - action: "click"
+      selector: ".btn-download"
+  result:
+    type: "download"
+    wait_dir: "${download_dir}"
